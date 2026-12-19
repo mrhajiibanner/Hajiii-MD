@@ -1,0 +1,559 @@
+<script>
+const CONFIG = {
+  brandName: "𝗛𝗮𝗷𝗶𝗶 𝗠𝗗",
+  bannerImageUrl: "https://i.postimg.cc/zBWjsKSk/WA-1797166245856.jpg",
+  ownerNumber: "923322704804",
+  ownerName: "𝖬𝗋 𝖧𝖺𝗃𝗂𝗂",
+  channelLink: "https://whatsapp.com/channel/0029Vb8r81N96H4RZhrMl22y",
+  backendUrl: "https://web-production-4abfe.up.railway.app"
+};
+</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07060d">
+<title>Pair Your Bot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07060d;
+  --ink:#f4f2ff;
+  --muted:#9a96b8;
+  --line:rgba(255,255,255,.09);
+  --glass:rgba(255,255,255,.045);
+  --a:#ff3d9a;   /* magenta */
+  --b:#7a5cff;   /* violet  */
+  --c:#18e0ff;   /* cyan    */
+  --d:#c6ff3d;   /* lime    */
+  --ok:#3dffa8;
+  --bad:#ff5470;
+  --radius:22px;
+  --display:'Unbounded','Manrope',system-ui,sans-serif;
+  --body:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:hidden}
+body{
+  min-height:100vh;min-height:100dvh;
+  background:var(--bg);color:var(--ink);
+  font-family:var(--body);line-height:1.5;
+  padding:max(18px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom));
+  position:relative;
+}
+
+/* ---------- animated aurora background ---------- */
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+.orb.o1{width:340px;height:340px;background:var(--a);top:-90px;left:-110px;animation:drift1 18s ease-in-out infinite}
+.orb.o2{width:380px;height:380px;background:var(--b);top:30%;right:-160px;animation:drift2 22s ease-in-out infinite}
+.orb.o3{width:300px;height:300px;background:var(--c);bottom:-100px;left:-60px;opacity:.38;animation:drift3 26s ease-in-out infinite}
+@keyframes drift1{50%{transform:translate(70px,90px) scale(1.15)}}
+@keyframes drift2{50%{transform:translate(-90px,-60px) scale(.9)}}
+@keyframes drift3{50%{transform:translate(110px,-70px) scale(1.2)}}
+.grid{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:
+    linear-gradient(var(--line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:38px 38px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 20%,#000 20%,transparent 75%);
+          mask-image:radial-gradient(ellipse 80% 60% at 50% 20%,#000 20%,transparent 75%);
+}
+
+.wrap{width:100%;max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.status{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 13px;border-radius:999px;
+  background:var(--glass);border:1px solid var(--line);
+  font-size:12px;font-weight:700;letter-spacing:.04em;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted);position:relative}
+.status.on .dot{background:var(--ok);box-shadow:0 0 0 0 rgba(61,255,168,.6);animation:ping 1.8s infinite}
+.status.off .dot{background:var(--bad)}
+.status.on{color:var(--ok)} .status.off{color:var(--bad)}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(61,255,168,0)}100%{box-shadow:0 0 0 0 rgba(61,255,168,0)}}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;border-radius:var(--radius);overflow:hidden;
+  min-height:230px;display:flex;align-items:flex-end;
+  border:1px solid var(--line);
+  background:linear-gradient(135deg,#1b1533,#0d0a1c);
+  isolation:isolate;
+}
+.hero img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;
+  transform:scale(1.04);transition:transform 6s ease;
+}
+.hero:hover img{transform:scale(1.1)}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:
+    linear-gradient(180deg,rgba(7,6,13,.15) 0%,rgba(7,6,13,.55) 55%,rgba(7,6,13,.95) 100%),
+    linear-gradient(120deg,rgba(255,61,154,.25),rgba(24,224,255,.15));
+}
+.hero-in{padding:22px 20px 20px;width:100%}
+.kicker{
+  display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--d);margin-bottom:8px;
+}
+.brand{
+  font-family:var(--display);font-weight:900;
+  font-size:clamp(26px,9vw,40px);line-height:1.05;letter-spacing:-.02em;
+  text-transform:uppercase;word-break:break-word;
+  background:linear-gradient(95deg,#fff 10%,#ffd0ec 45%,#b9f3ff 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.sub{margin-top:8px;color:#cfcbe8;font-size:13.5px;font-weight:500}
+.owner-line{
+  margin-top:14px;display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;color:var(--muted);font-weight:600;
+}
+.owner-line b{color:var(--ink);font-weight:800}
+.badge{
+  width:22px;height:22px;border-radius:8px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--a),var(--b));color:#fff;font-size:11px;font-weight:800;
+}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{
+  position:relative;padding:14px 14px 13px;border-radius:18px;
+  background:var(--glass);border:1px solid var(--line);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  overflow:hidden;
+}
+.stat::after{
+  content:"";position:absolute;left:0;top:0;height:3px;width:42%;
+  background:var(--tone,var(--a));border-radius:0 3px 3px 0;
+}
+.stat:nth-child(1){--tone:var(--a)}
+.stat:nth-child(2){--tone:var(--c)}
+.stat:nth-child(3){--tone:var(--d)}
+.stat:nth-child(4){--tone:var(--b)}
+.stat .n{
+  font-family:var(--display);font-weight:700;font-size:clamp(20px,6.4vw,26px);
+  letter-spacing:-.02em;margin-top:6px;font-variant-numeric:tabular-nums;
+}
+.stat .l{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+
+/* ---------- pair card (rotating gradient border) ---------- */
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+.card{
+  position:relative;border-radius:var(--radius);padding:1.5px;
+  background:conic-gradient(from var(--ang),var(--a),var(--b),var(--c),var(--d),var(--a));
+  animation:spin 7s linear infinite;
+}
+@keyframes spin{to{--ang:360deg}}
+.card-in{
+  border-radius:calc(var(--radius) - 1px);
+  background:linear-gradient(180deg,#120e24,#0a0817);
+  padding:20px 18px 18px;
+}
+.card h2{font-family:var(--display);font-size:17px;font-weight:700;letter-spacing:-.01em}
+.card p.hint{margin-top:4px;color:var(--muted);font-size:13px}
+.form{margin-top:16px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:10px}
+.field{
+  display:flex;align-items:center;gap:6px;height:54px;padding:0 14px;
+  border-radius:15px;background:rgba(255,255,255,.05);border:1px solid var(--line);
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.field:focus-within{border-color:var(--c);box-shadow:0 0 0 4px rgba(24,224,255,.12);background:rgba(255,255,255,.07)}
+.field.cc{width:98px;flex:0 0 98px}
+.field.num{flex:1;min-width:0}
+.field span{color:var(--muted);font-weight:800;font-size:15px}
+.field input{
+  width:100%;min-width:0;background:none;border:0;outline:0;color:var(--ink);
+  font-family:var(--mono);font-weight:800;font-size:17px;letter-spacing:.04em;
+}
+.field input::placeholder{color:#5f5b80;font-weight:600}
+.btn{
+  position:relative;height:56px;border:0;border-radius:16px;cursor:pointer;
+  font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.03em;color:#0a0817;
+  background:linear-gradient(95deg,var(--d),var(--c) 55%,#8ff3ff);
+  box-shadow:0 10px 30px -10px rgba(24,224,255,.6);
+  transition:transform .15s,box-shadow .2s,filter .2s;overflow:hidden;
+}
+.btn:active{transform:scale(.98)}
+.btn:hover{filter:brightness(1.06)}
+.btn:disabled{cursor:not-allowed;filter:grayscale(.3) brightness(.8);transform:none}
+.btn.loading::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);
+  transform:translateX(-100%);animation:sheen 1.1s infinite;
+}
+@keyframes sheen{to{transform:translateX(100%)}}
+.inline-err{
+  display:none;padding:10px 12px;border-radius:12px;font-size:13px;font-weight:600;
+  color:#ffd3db;background:rgba(255,84,112,.12);border:1px solid rgba(255,84,112,.35);
+}
+.inline-err.show{display:block}
+
+/* ---------- ticket (result) ---------- */
+.ticket{
+  display:none;margin-top:18px;position:relative;
+  border-radius:18px;padding:18px 14px 16px;text-align:center;
+  background:linear-gradient(160deg,rgba(122,92,255,.22),rgba(24,224,255,.08) 60%,rgba(198,255,61,.07));
+  border:1px dashed rgba(255,255,255,.22);
+  animation:pop .45s cubic-bezier(.2,1.3,.4,1);
+}
+.ticket.show{display:block}
+.ticket::before,.ticket::after{
+  content:"";position:absolute;top:50%;width:18px;height:18px;border-radius:50%;
+  background:#0d0a1c;border:1px solid var(--line);transform:translateY(-50%);
+}
+.ticket::before{left:-10px}.ticket::after{right:-10px}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+.ticket .cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.code{
+  margin:14px 0 6px;display:flex;justify-content:center;align-items:center;gap:6px;
+}
+.grp{display:flex;gap:5px}
+.ch{
+  width:clamp(30px,9.4vw,38px);height:clamp(42px,12.5vw,52px);display:grid;place-items:center;
+  font-family:var(--mono);font-weight:800;font-size:clamp(20px,6.4vw,27px);
+  border-radius:11px;background:rgba(7,6,13,.7);border:1px solid rgba(255,255,255,.14);
+  box-shadow:inset 0 -3px 0 rgba(255,255,255,.04);
+  animation:flip .5s both;
+}
+@keyframes flip{from{opacity:0;transform:rotateX(80deg) translateY(-6px)}to{opacity:1;transform:none}}
+.sep{color:var(--muted);font-weight:800;font-size:20px;font-family:var(--mono)}
+.timer{margin:14px auto 0;display:flex;align-items:center;justify-content:center;gap:12px}
+.ring{width:46px;height:46px;position:relative;flex:0 0 auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:4}
+.ring .trk{stroke:rgba(255,255,255,.1)}
+.ring .bar{stroke:var(--d);stroke-linecap:round;transition:stroke .3s}
+.ring.warn .bar{stroke:var(--bad)}
+.time{font-family:var(--mono);font-weight:800;font-size:22px;font-variant-numeric:tabular-nums}
+.time small{display:block;font-family:var(--body);font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.copy{
+  margin-top:14px;width:100%;height:48px;border-radius:14px;cursor:pointer;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:var(--ink);
+  font-family:var(--body);font-weight:800;font-size:14px;letter-spacing:.02em;
+  transition:background .2s,transform .15s,border-color .2s;
+}
+.copy:hover{background:rgba(255,255,255,.13)}
+.copy:active{transform:scale(.98)}
+.copy.done{border-color:var(--ok);color:var(--ok)}
+.ticket.expired .ch{opacity:.35;text-decoration:line-through}
+.ticket.expired .copy{opacity:.4;pointer-events:none}
+
+/* ---------- footer ---------- */
+.channel{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 16px;border-radius:18px;text-decoration:none;color:var(--ink);
+  background:var(--glass);border:1px solid var(--line);
+  transition:border-color .2s,transform .15s,background .2s;
+}
+.channel:hover{border-color:rgba(255,61,154,.6);background:rgba(255,61,154,.07)}
+.channel:active{transform:scale(.99)}
+.channel .t{font-weight:800;font-size:14px}
+.channel .s{font-size:12px;color:var(--muted);font-weight:600}
+.arrow{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--a),var(--b));font-weight:800;
+}
+.foot{text-align:center;font-size:11.5px;color:#6f6b92;font-weight:600;padding-top:4px}
+
+/* ---------- toasts ---------- */
+#toasts{
+  position:fixed;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));z-index:99;
+  display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 16px;pointer-events:none;
+}
+.toast{
+  max-width:440px;width:100%;padding:13px 16px;border-radius:14px;font-size:13.5px;font-weight:700;
+  background:rgba(20,16,38,.94);border:1px solid var(--line);color:var(--ink);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 14px 40px -10px rgba(0,0,0,.7);
+  display:flex;gap:10px;align-items:center;
+  animation:tin .35s cubic-bezier(.2,1.2,.4,1);
+}
+.toast::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);flex:0 0 auto}
+.toast.ok::before{background:var(--ok)} .toast.err::before{background:var(--bad)}
+.toast.out{animation:tout .3s forwards}
+@keyframes tin{from{opacity:0;transform:translateY(16px) scale(.95)}}
+@keyframes tout{to{opacity:0;transform:translateY(10px) scale(.96)}}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+@media (min-width:520px){body{padding-top:36px}}
+</style>
+</head>
+<body>
+<div class="aurora"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+<div class="grid"></div>
+
+<main class="wrap">
+  <div class="topbar">
+    <span class="tag">Bot Pairing</span>
+    <span class="status" id="status"><i class="dot"></i><span id="statusText">Checking…</span></span>
+  </div>
+
+  <section class="hero" id="hero">
+    <img id="bannerImg" alt="" decoding="async">
+    <div class="hero-in">
+      <span class="kicker">WhatsApp Multi-Device</span>
+      <h1 class="brand" id="brandName"></h1>
+      <p class="sub">Link your WhatsApp and get your own bot running in seconds.</p>
+      <div class="owner-line"><span class="badge">★</span><span>Owner · <b id="ownerName"></b></span></div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Live stats">
+    <div class="stat"><div class="l">Total Users</div><div class="n" id="sUsers">—</div></div>
+    <div class="stat"><div class="l">Connected</div><div class="n" id="sSessions">—</div></div>
+    <div class="stat"><div class="l">New Today</div><div class="n" id="sDaily">—</div></div>
+    <div class="stat"><div class="l">Total Paired</div><div class="n" id="sPaired">—</div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-in">
+      <h2>Get Pairing Code</h2>
+      <p class="hint">Enter your WhatsApp number with country code.</p>
+
+      <form class="form" id="pairForm" novalidate autocomplete="off">
+        <div class="row">
+          <label class="field cc"><span>+</span><input id="cc" type="text" inputmode="numeric" maxlength="4" value="92" aria-label="Country code"></label>
+          <label class="field num"><input id="phone" type="tel" inputmode="numeric" placeholder="3001234567" aria-label="Phone number"></label>
+        </div>
+        <div class="inline-err" id="inlineErr" role="alert"></div>
+        <button class="btn" id="pairBtn" type="submit">Get Pairing Code</button>
+      </form>
+
+      <div class="ticket" id="ticket" aria-live="polite">
+        <div class="cap">Your pairing code</div>
+        <div class="code" id="codeBox"></div>
+        <div class="timer">
+          <div class="ring" id="ring">
+            <svg viewBox="0 0 48 48"><circle class="trk" cx="24" cy="24" r="20"/><circle class="bar" id="ringBar" cx="24" cy="24" r="20" stroke-dasharray="125.66" stroke-dashoffset="0"/></svg>
+          </div>
+          <div class="time"><span id="timeText">02:00</span><small id="timeLabel">Expires in</small></div>
+        </div>
+        <button class="copy" id="copyBtn" type="button">Copy Code</button>
+      </div>
+    </div>
+  </section>
+
+  <a class="channel" id="channelLink" href="#" target="_blank" rel="noopener noreferrer">
+    <div><div class="t">Join our Channel</div><div class="s">Updates, news &amp; support</div></div>
+    <div class="arrow">→</div>
+  </a>
+
+  <p class="foot" id="foot"></p>
+</main>
+
+<div id="toasts"></div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const API = String(CONFIG.backendUrl || '').replace(/\/+$/,'');
+
+  /* ---------- brand from CONFIG ---------- */
+  document.title = CONFIG.brandName + ' • Pairing';
+  $('brandName').textContent = CONFIG.brandName;
+  $('ownerName').textContent = CONFIG.ownerName;
+  $('foot').textContent = '© ' + new Date().getFullYear() + ' ' + CONFIG.brandName + ' · All rights reserved';
+  const img = $('bannerImg');
+  img.alt = CONFIG.brandName;
+  img.onerror = () => { img.style.display = 'none'; };
+  img.src = CONFIG.bannerImageUrl;
+  const ch = $('channelLink');
+  ch.href = CONFIG.channelLink;
+
+  /* ---------- toast ---------- */
+  function toast(msg, type){
+    const t = document.createElement('div');
+    t.className = 'toast ' + (type || '');
+    t.textContent = msg;
+    $('toasts').appendChild(t);
+    setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 320); }, 3600);
+  }
+
+  /* ---------- health ---------- */
+  function setStatus(on){
+    const s = $('status');
+    s.classList.toggle('on', on);
+    s.classList.toggle('off', !on);
+    $('statusText').textContent = on ? 'Online' : 'Offline';
+  }
+  async function checkHealth(){
+    try{
+      const r = await fetch(API + '/api/health', { headers:{'Content-Type':'application/json'} });
+      const d = await r.json();
+      setStatus(r.ok && d && d.status === 'ok');
+    }catch(e){ setStatus(false); }
+  }
+
+  /* ---------- stats ---------- */
+  const shown = {};
+  function countTo(el, to){
+    const from = shown[el.id] || 0;
+    shown[el.id] = to;
+    if (from === to){ el.textContent = to.toLocaleString(); return; }
+    const t0 = performance.now(), dur = 700;
+    (function step(now){
+      const p = Math.min(1, (now - t0) / dur);
+      const e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(from + (to - from) * e).toLocaleString();
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  async function loadStats(){
+    try{
+      const r = await fetch(API + '/api/stats', { headers:{'Content-Type':'application/json'} });
+      const d = await r.json();
+      if (!d || d.ok !== true) return;
+      countTo($('sUsers'), Number(d.totalUsers) || 0);
+      countTo($('sSessions'), Number(d.activeSessions) || 0);
+      countTo($('sDaily'), Number(d.dailyNew) || 0);
+      countTo($('sPaired'), Number(d.totalPaired) || 0);
+    }catch(e){ /* keep last values */ }
+  }
+
+  /* ---------- pairing ---------- */
+  const form = $('pairForm'), btn = $('pairBtn'), errBox = $('inlineErr');
+  const ccEl = $('cc'), phoneEl = $('phone');
+  const digits = s => String(s || '').replace(/\D+/g, '');
+  ccEl.addEventListener('input', () => { ccEl.value = digits(ccEl.value); });
+  phoneEl.addEventListener('input', () => { phoneEl.value = phoneEl.value.replace(/[^\d\s\-+]/g, ''); });
+
+  function showErr(m){ errBox.textContent = m; errBox.classList.add('show'); }
+  function clearErr(){ errBox.classList.remove('show'); errBox.textContent = ''; }
+
+  let timerId = null;
+  const ticket = $('ticket'), ring = $('ring'), ringBar = $('ringBar');
+  const CIRC = 2 * Math.PI * 20;
+  let currentCode = '';
+
+  function renderCode(code){
+    const box = $('codeBox');
+    box.innerHTML = '';
+    const a = code.slice(0,4), b = code.slice(4);
+    const mk = (str, off) => {
+      const g = document.createElement('div'); g.className = 'grp';
+      [...str].forEach((c,i) => {
+        const s = document.createElement('div'); s.className = 'ch'; s.textContent = c;
+        s.style.animationDelay = ((off + i) * 55) + 'ms'; g.appendChild(s);
+      });
+      return g;
+    };
+    const sep = document.createElement('div'); sep.className = 'sep'; sep.textContent = '–';
+    box.append(mk(a,0), sep, mk(b,4));
+  }
+
+  function startTimer(totalSec){
+    clearInterval(timerId);
+    const end = Date.now() + totalSec * 1000;
+    ticket.classList.remove('expired');
+    $('timeLabel').textContent = 'Expires in';
+    function tick(){
+      const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+      const m = String(Math.floor(left / 60)).padStart(2,'0');
+      const s = String(left % 60).padStart(2,'0');
+      $('timeText').textContent = m + ':' + s;
+      const frac = Math.min(1, left / totalSec);
+      ringBar.style.strokeDasharray = CIRC;
+      ringBar.style.strokeDashoffset = CIRC * (1 - frac);
+      ring.classList.toggle('warn', left <= 20);
+      if (left <= 0){
+        clearInterval(timerId);
+        ticket.classList.add('expired');
+        $('timeText').textContent = '00:00';
+        $('timeLabel').textContent = 'Code expired';
+        toast('Code expired. Request a new one.', 'err');
+      }
+    }
+    tick();
+    timerId = setInterval(tick, 250);
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearErr();
+    const cc = digits(ccEl.value);
+    const local = digits(phoneEl.value).replace(/^0+/, '');
+    const number = cc + local;
+    if (!cc || number.length < 10 || number.length > 15){
+      showErr('Enter a valid number: country code + number (10–15 digits).');
+      return;
+    }
+
+    btn.disabled = true; btn.classList.add('loading'); btn.textContent = 'Generating...';
+    try{
+      const r = await fetch(API + '/api/pair', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          number: number,
+          brand: {
+            name: CONFIG.brandName,
+            banner: CONFIG.bannerImageUrl,
+            owner: CONFIG.ownerNumber,
+            ownerName: CONFIG.ownerName,
+            channel: CONFIG.channelLink
+          }
+        })
+      });
+      let d = {};
+      try{ d = await r.json(); }catch(_){}
+      if (!r.ok || !d.code){
+        const m = (d && d.error) ? d.error : 'Something went wrong, please try again';
+        showErr(m); toast(m, 'err');
+        return;
+      }
+      currentCode = String(d.code);
+      renderCode(currentCode);
+      ticket.classList.remove('show'); void ticket.offsetWidth; ticket.classList.add('show');
+      const copyBtn = $('copyBtn'); copyBtn.classList.remove('done'); copyBtn.textContent = 'Copy Code';
+      startTimer(Number(d.expiresIn) > 0 ? Number(d.expiresIn) : 120);
+      toast('Pairing code ready', 'ok');
+      setTimeout(() => ticket.scrollIntoView({ behavior:'smooth', block:'center' }), 120);
+    }catch(err){
+      const m = 'Could not reach server, please try again';
+      showErr(m); toast(m, 'err');
+    }finally{
+      btn.disabled = false; btn.classList.remove('loading'); btn.textContent = 'Get Pairing Code';
+    }
+  });
+
+  /* ---------- copy ---------- */
+  $('copyBtn').addEventListener('click', async () => {
+    if (!currentCode) return;
+    const b = $('copyBtn');
+    let ok = false;
+    try{ await navigator.clipboard.writeText(currentCode); ok = true; }
+    catch(_){
+      try{
+        const ta = document.createElement('textarea');
+        ta.value = currentCode; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        ok = document.execCommand('copy'); ta.remove();
+      }catch(__){}
+    }
+    if (ok){ b.classList.add('done'); b.textContent = 'Copied ✓'; toast('Code copied', 'ok'); }
+    else toast('Could not copy, please copy manually', 'err');
+  });
+
+  /* ---------- boot ---------- */
+  checkHealth();
+  loadStats();
+  setInterval(loadStats, 30000);
+})();
+</script>
+</body>
+</html>
